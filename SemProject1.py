@@ -1,4 +1,4 @@
-#Name:
+#Name:Santi Salais
 #Class: 5th Hour
 #Assignment: Semester Project 1
 
@@ -117,116 +117,57 @@ elif x == "no":
     print("too Bad.")
     print(dice2)
 
-if dice > dice2:
+if dice >= dice2:
     print("Laezel goes first!")
     laezel_turn = True
-elif dice < dice2:
-    print("Orc goes first!")
+else:
+    print("Orc goes first")
     laezel_turn = False
-elif dice == dice2:
-    print("Hero goes first!")
-    laezel_turn = True
 
-dice3 = random.randint(1,20) + partyDict["Laezel"]["AtkMod"]
-dice4 = random.randint(1,20) + enemyDict["Orc"]["AtkMod"]
-a = input("Roll dice?")
+LaezelAttackChance = random.randint(1,20) + partyDict["Laezel"]["AtkMod"]
+OrcAttackChance = random.randint(1,20) + enemyDict["Orc"]["AtkMod"]
 
 
-if dice > dice2:
-    print(a)
-elif dice < dice2:
-    print(a)
-elif dice == dice2:
-    print(a)
 
 
-if a == "yes" and dice > dice2:
-    print(dice3)
-elif a == "no" and dice > dice2:
-    print("too Bad.")
-    print(dice3)
-elif a == "yes" and dice < dice2:
-    print(dice4)
-elif a == "no" and dice < dice2:
-    print("too Bad.")
-    print(dice4)
 
-if dice3 > 13:
-    print("HIT you rolled a!")
-    print(dice3)
-    print("your health is currently at")
-    print(enemyDict["Orc"]["HP"])
-    print("your health is now at")
-    print(enemyDict["Orc"]["HP"] - dice3)
-elif dice3 < 13:
-    print("miss...laezel up.")
-
-if dice3 > 15:
-    print("GAME OVER!")
-    exit()
-elif dice3 == 15:
-    print("GAME OVER!")
-    exit()
+while partyDict["Laezel"]["HP"] > 0 and enemyDict["Orc"]["HP"] > 0:
+    if laezel_turn == True:
+        print("your turn")
+        laezel_turn = False
+        d20 = random.randint(1,20)
+        if d20 == 20:
+            enemyDict["Orc"]["HP"] = enemyDict["Orc"]["HP"] - partyDict["Laezel"]["Damage"] * 2
+            print("Critical Hit!")
+            print(enemyDict["Orc"]["HP"], "This is enemy's HP")
+        elif d20 == 1:
+            print("Critical miss!")
+        elif LaezelAttackChance > enemyDict["Orc"]["AC"]:
+            enemyDict["Orc"]["HP"] = enemyDict["Orc"]["HP"] - partyDict["Laezel"]["Damage"]
+            print("Hit")
+            print(enemyDict["Orc"]["HP"], "This is enemy's HP")
+        else:
+            print("miss on your turn")
+#Orc's turn
+    if laezel_turn == False:
+        if enemyDict["Orc"]["HP"] < 0:
+            break
+        print("enemy's turn")
+        laezel_turn = True
+        d20 = random.randint(1, 20)
+        if d20 == 20:
+            partyDict["Laezel"]["HP"] = partyDict["Laezel"]["HP"] - enemyDict["Orc"]["Damage"] * 2
+            print("Critical Hit!")
+            print(partyDict["Laezel"]["HP"],"This is Your HP")
+        elif d20 == 1:
+            print("Critical miss!")
+        elif OrcAttackChance > partyDict["Laezel"]["AC"]:
+            partyDict["Laezel"]["HP"] = partyDict["Laezel"]["HP"] - enemyDict["Orc"]["Damage"]
+            print("Hit")
+            print(partyDict["Laezel"]["HP"], "This is Your HP")
+        else:
+            print("miss")
+if partyDict["Laezel"]["HP"] > 0:
+    print("You Won!")
 else:
-    print()
-
-
-z = input("Roll dice?")
-
-dice5 = random.randint(1,20)
-dice6 = random.randint(1,20)
-
-if dice5 > 17:
-    print("HIT! You rolled a!")
-    print(dice5)
-    print("your health is currently at")
-    print(partyDict["Laezel"]["HP"])
-    print("Your new health is now at")
-    print(partyDict["Laezel"]["HP"] - dice5)
-elif dice5 == 17:
-    print("HIT you rolled a 17!")
-    print(dice5)
-    print("your health is currently at")
-    print(partyDict["Laezel"]["HP"])
-    print("Your new health is now at")
-    print(partyDict["Laezel"]["HP"] - dice5)
-elif dice5 < 17:
-    print("miss...Laezel back up.")
-
-if dice5 > 48:
-    print("GAME OVER!")
-    exit()
-elif dice5 == 48:
-    print("GAME OVER!")
-    exit()
-else:
-    print()
-
-
-
-j = input("Roll dice?")
-if j == "yes":
-    print(dice6)
-elif j == "no":
-    print("too bad.")
-
-if dice6 > 13:
-    print("HIT you rolled a!")
-    print(dice6)
-    print("your health is currently at")
-    print(enemyDict["Orc"]["HP"])
-    print("your health is now at")
-    print(enemyDict["Orc"]["HP"] - dice6)
-elif dice6 == 13:
-    print("HIT you rolled a 13!")
-else:
-    print("miss...Orc back up.")
-
-if dice3 > 15:
-    print("GAME OVER!")
-    exit()
-elif dice3 == 15:
-    print("GAME OVER!")
-    exit()
-else:
-    print()
+    print("You Lost!")
